@@ -21,10 +21,7 @@ public interface TransactionRepository
     @Query("select t from PaymentTransaction t where t.reference = :reference")
     Optional<PaymentTransaction> findByReferenceForUpdate(@Param("reference") String reference);
 
-    /**
-     * Locks every settled, not-yet-paid-out transaction in a currency. A second payout running at the
-     * same time waits here, then finds nothing left to pay.
-     */
+    // lock to prevent race conditions on payouts
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("""
             select t from PaymentTransaction t

@@ -27,10 +27,6 @@ public class SettlementService {
         this.clock = clock;
     }
 
-    /**
-     * Processors retry callbacks, so settling a transaction that is already settled is not an error:
-     * it returns the transaction as it stands.
-     */
     @Transactional
     public TransactionResponse settle(SettlementRequest request) {
         PaymentTransaction transaction = transactions.findByReferenceForUpdate(request.reference())

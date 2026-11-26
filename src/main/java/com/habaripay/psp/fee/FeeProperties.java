@@ -9,12 +9,10 @@ import jakarta.validation.constraints.NotNull;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
-/**
- * Fee rates as fractions of the transaction amount, e.g. 0.03 for 3%.
- */
 @Validated
 @ConfigurationProperties(prefix = "psp.fees")
 public record FeeProperties(
+        // gotten from properties file (0.3 for card and 0.5 for vAcct)
         @NotNull @DecimalMin("0.0") @DecimalMax("1.0") BigDecimal card,
         @NotNull @DecimalMin("0.0") @DecimalMax("1.0") BigDecimal virtualAccount) {
 }

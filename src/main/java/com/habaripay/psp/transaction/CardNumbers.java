@@ -2,9 +2,7 @@ package com.habaripay.psp.transaction;
 
 import java.util.regex.Pattern;
 
-/**
- * Helpers for working with card numbers without ever keeping more than the last four digits.
- */
+// helpers for the card number validation
 public final class CardNumbers {
 
     private static final Pattern DIGITS = Pattern.compile("^[0-9]{13,19}$");

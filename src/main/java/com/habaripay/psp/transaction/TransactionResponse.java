@@ -3,7 +3,7 @@ package com.habaripay.psp.transaction;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-/** Null fields are omitted from the JSON, so card and virtual account payments show only their own details. */
+// one record is used for bothe vacct and card transactions, null fields are omitted from the json
 public record TransactionResponse(
         String reference,
         PaymentChannel channel,

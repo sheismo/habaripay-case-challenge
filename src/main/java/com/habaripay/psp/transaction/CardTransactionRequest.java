@@ -19,7 +19,7 @@ public record CardTransactionRequest(
         @NotBlank @Pattern(regexp = "^\\d{3,4}$", message = "must be 3 or 4 digits") String cvv,
         @NotBlank @Pattern(regexp = "^[A-Z]{3}$", message = "must be a 3-letter currency code such as NGN") String currency) {
 
-    /** Card data must never reach a log line, so the generated toString is replaced. */
+    // replace toString method to prevent logging card details
     @Override
     public String toString() {
         return "CardTransactionRequest[amount=" + amount + ", currency=" + currency + ", card=masked]";

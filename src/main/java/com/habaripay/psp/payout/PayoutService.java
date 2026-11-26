@@ -29,11 +29,8 @@ public class PayoutService {
         this.clock = clock;
     }
 
-    /**
-     * Pays out every settled transaction in the currency that has not been paid out yet, as one lump sum
-     * with the processing fees taken off. The transactions are locked first, so two overlapping requests
-     * can never pay the same money twice.
-     */
+    //Pays out every settled transaction in the currency that has not been paid out yet, as one lump sum
+    // with the processing fees deducted.
     @Transactional
     public PayoutResponse create(CreatePayoutRequest request) {
         List<PaymentTransaction> payable = transactions.findPayableForUpdate(request.currency());

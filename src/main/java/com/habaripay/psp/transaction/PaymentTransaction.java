@@ -87,7 +87,7 @@ public class PaymentTransaction {
         }
     }
 
-    /** A card payment is recorded as pending until the card processor settles it. */
+    // card payment is marked as pending until card processor settles (T +1)
     public static PaymentTransaction card(String reference, BigDecimal amount, BigDecimal feeAmount,
                                           String currency, String description,
                                           String cardLast4, String cardholderName, Instant now) {
@@ -98,7 +98,7 @@ public class PaymentTransaction {
         return transaction;
     }
 
-    /** Money sent to a virtual account has already arrived, so it is settled on creation. */
+    // virtual accounts payments are settled mimmediately
     public static PaymentTransaction virtualAccount(String reference, BigDecimal amount, BigDecimal feeAmount,
                                                     String currency, String description, String accountName,
                                                     String accountNumber, String bankCode, Instant now) {
