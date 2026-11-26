@@ -2,7 +2,7 @@
 
 A small payment service provider. Merchants receive payments by card or virtual account, card payments are settled by a processor a day or so later, and settled money is paid out to the merchant minus fees.
 
-Built with Java 21, Spring Boot 3.5, PostgreSQL and Flyway. The brief asks for Node.js; see [why Java and Spring Boot](docs/why-java-spring-boot.md).
+Built with Java 21, Spring Boot 3.5, PostgreSQL and Flyway. 
 
 ## Running it
 
